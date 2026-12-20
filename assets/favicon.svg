@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1d4ed8"/>
-  <text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'PT Serif', serif" font-weight="700" font-size="42" fill="#ffffff">Ы</text>
+  <rect width="64" height="64" rx="6" fill="#fafafa"/>
+  <text x="32" y="46" text-anchor="middle" font-family="'OpenMono', ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="42" fill="#0c0c0c">Ы</text>
 </svg>
