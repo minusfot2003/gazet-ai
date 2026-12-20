@@ -382,6 +382,120 @@ main { padding-top: 4px; }
   .grid > .card:nth-child(3n+1) { border-left: 0; padding-left: 0; }
 }
 
+/* ---------- Топ нейросетей ------------------------------------------------ */
+
+.tops { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+.top-block {
+  min-width: 0;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--rule);
+}
+.top-title {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.top-subtitle {
+  margin: 0 0 10px;
+  font-family: var(--label);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.top-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.top-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: baseline;
+  padding: 9px 0 10px;
+}
+.top-item + .top-item { border-top: 1px solid var(--rule); }
+.top-num {
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.top-main { display: block; min-width: 0; }
+.top-name {
+  display: block;
+  font-family: var(--text);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.top-meta { display: block; margin-top: 2px; }
+.top-maker {
+  display: block;
+  font-family: var(--label);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.top-note {
+  display: block;
+  font-family: var(--label);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.top-value {
+  justify-self: end;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.tops-source { margin-top: 14px; }
+
+@media (min-width: 720px) {
+  .tops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .top-block { padding: 18px 22px 24px; border-left: 1px solid var(--rule); }
+  .top-block:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .top-block:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1080px) {
+  .tops { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tops > .top-block {
+    grid-column: span 2;
+    border-left: 1px solid var(--rule);
+    padding-left: 22px;
+  }
+  .tops > .top-block:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .tops > .top-block:last-child:nth-child(odd) { grid-column: span 2; }
+  .tops > .top-block:nth-child(4):nth-last-child(2),
+  .tops > .top-block:nth-child(5):nth-last-child(1) { grid-column: span 3; }
+}
+
 /* ---------- Коротко -------------------------------------------------------- */
 
 .briefs {
@@ -683,7 +797,7 @@ main { padding-top: 4px; }
   body { font-size: 11pt; line-height: 1.45; }
   .page { width: auto; max-width: none; margin: 0; }
   .archive-bar, .masthead-nav, .pager, .colophon-nav { display: none; }
-  .lead, .card, .brief, .archive-item, .figure { break-inside: avoid; }
+  .lead, .card, .brief, .archive-item, .figure, .top-block { break-inside: avoid; }
   a { color: #000; }
   .why { background: none; border-left: 2px solid #000; }
   .badge-fresh { background: #000; color: #fff; }
