@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ffffff"/>
-  <text x="29" y="45" text-anchor="middle" font-family="'OpenMono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="40" fill="#0c0c0c">Ы</text>
-  <circle cx="49" cy="47" r="4" fill="#1a73e8"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#161616" stroke="#4b4b4b" stroke-width="3"/>
+  <text x="29" y="45" text-anchor="middle" font-family="'OpenMono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="40" fill="#fafafa">Ы</text>
+  <circle cx="49" cy="47" r="4" fill="#8ab4f8"/>
 </svg>

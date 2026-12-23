@@ -1,15 +1,15 @@
 @charset "UTF-8";
 /* ==========================================================================
    ЫЫ - газет.ai — ежедневная газета об ИИ (мир и Китай)
-   Тема «opencode × Google» (тёмная основа + светлые бумажные карточки).
-   Токены — design.md §2; без внешних CDN, картинок и JS.
+   Тема «opencode × Google — полностью тёмная»: тёмные поверхности,
+   Google-синие акценты, 4-точечный мотив. Локальные Inter + OpenMono.
+   Без внешних CDN, картинок и JS; без градиентов.
    ========================================================================== */
 
 :root {
-  /* Тёмная оболочка opencode */
   --bg: #0c0c0c;
   --panel: #161616;
-  --panel-2: #1a1a1a;
+  --panel-2: #1e1e1e;
   --panel-3: #242424;
   --line: #2e2e2e;
   --line-strong: #4b4b4b;
@@ -20,21 +20,7 @@
   --blue-on-dark: #8ab4f8;
   --blue-on-dark-2: #aecbfa;
   --blue-dark-soft: rgba(138, 180, 248, .16);
-
-  /* Светлые бумажные карточки Google */
-  --paper: #ffffff;
-  --paper-2: #f8f9fa;
-  --paper-3: #f1f3f4;
-  --paper-line: #e8eaed;
-  --paper-line-2: #dadce0;
-  --paper-ink: #202124;
-  --paper-ink-2: #3c4043;
-  --paper-muted: #5f6368;
-  --blue: #1a73e8;
-  --blue-strong: #1967d2;
-  --blue-hover: #174ea6;
-  --blue-soft: #e8f0fe;
-  --blue-line: #d2e3fc;
+  --blue-dark-line: rgba(138, 180, 248, .38);
 
   /* Мотив Google: 4 точки (только декор) */
   --g-blue: #4285f4;
@@ -42,10 +28,10 @@
   --g-yellow: #fbbc04;
   --g-green: #34a853;
 
-  --shadow-card: 0 6px 22px rgba(0, 0, 0, .5);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, .55);
 
-  --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'OpenMono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   --shell: 1280px;
 }
@@ -87,7 +73,7 @@ a:hover { color: var(--blue-on-dark-2); }
 
 :focus-visible { outline: 2px solid var(--blue-on-dark); outline-offset: 2px; }
 
-::selection { background: var(--blue); color: var(--paper); }
+::selection { background: var(--blue-on-dark); color: var(--bg); }
 
 .shell {
   width: 100%;
@@ -110,19 +96,19 @@ a:hover { color: var(--blue-on-dark-2); }
   font-weight: 400;
   font-size: 12.5px;
   line-height: 1.4;
-  color: var(--paper-muted);
+  color: var(--muted);
 }
 .src a {
   display: inline-block;
   padding: 14px 0;
   margin: -14px 0;
   font-weight: 700;
-  color: var(--blue-strong);
+  color: var(--blue-on-dark);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.src a:hover { color: var(--blue-hover); }
+.src a:hover { color: var(--blue-on-dark-2); }
 
 /* ---------- Верхняя панель (sticky) --------------------------------------- */
 
@@ -158,8 +144,9 @@ a:hover { color: var(--blue-on-dark-2); }
   width: 24px;
   height: 24px;
   border-radius: 8px;
-  background: var(--paper);
-  color: var(--bg);
+  background: var(--panel-3);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
   font-family: var(--mono);
   font-weight: 700;
   font-size: 14px;
@@ -346,15 +333,15 @@ main { min-width: 0; padding-top: 20px; }
   main { padding-top: 28px; }
 }
 
-/* ---------- Лид (#lead): белая бумажная карточка --------------------------- */
+/* ---------- Лид (#lead) ---------------------------------------------------- */
 
 .lead {
   scroll-margin-top: 132px;
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 24px;
   padding: clamp(20px, 3vw, 36px);
-  color: var(--paper-ink-2);
+  color: var(--text-2);
 }
 @media (min-width: 1080px) {
   .lead { scroll-margin-top: 76px; }
@@ -365,14 +352,15 @@ main { min-width: 0; padding-top: 20px; }
   margin: 0 0 14px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-line);
+  background: var(--blue-dark-soft);
+  border: 1px solid var(--blue-dark-line);
   font-family: var(--mono);
   font-weight: 700;
   font-size: 11.5px;
   letter-spacing: .04em;
   line-height: 1.4;
-  color: var(--blue-strong);
+  text-transform: uppercase;
+  color: var(--blue-on-dark);
 }
 .lead-headline {
   margin: 0 0 18px;
@@ -381,7 +369,7 @@ main { min-width: 0; padding-top: 20px; }
   font-size: clamp(34px, 5.6vw, 56px);
   line-height: 1.06;
   letter-spacing: -0.02em;
-  color: var(--paper-ink);
+  color: var(--text);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -391,7 +379,7 @@ main { min-width: 0; padding-top: 20px; }
   font-family: var(--sans);
   font-size: clamp(18px, 1.6vw, 20px);
   line-height: 1.45;
-  color: var(--paper-muted);
+  color: var(--muted);
 }
 .lead-layout {
   display: grid;
@@ -410,7 +398,7 @@ main { min-width: 0; padding-top: 20px; }
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.65;
-  color: var(--paper-ink-2);
+  color: var(--text-2);
   overflow-wrap: break-word;
 }
 .lead-text p { margin: 0 0 0.9em; }
@@ -420,7 +408,7 @@ main { min-width: 0; padding-top: 20px; }
 .card-text a,
 .brief-text a,
 .figure-text a {
-  color: var(--blue-strong);
+  color: var(--blue-on-dark);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -428,9 +416,9 @@ main { min-width: 0; padding-top: 20px; }
 .lead-text a:hover,
 .card-text a:hover,
 .brief-text a:hover,
-.figure-text a:hover { color: var(--blue-hover); }
+.figure-text a:hover { color: var(--blue-on-dark-2); }
 
-/* Тёмная вставка opencode внутри белого лида */
+/* Вложенная более тёмная вставка opencode */
 .why {
   background: var(--bg);
   border: 1px solid var(--line);
@@ -513,13 +501,13 @@ main { min-width: 0; padding-top: 20px; }
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 20px;
-  transition: box-shadow .18s ease;
+  transition: box-shadow .18s ease, border-color .18s ease;
 }
-.card:hover { border-color: var(--paper-line-2); box-shadow: var(--shadow-card); }
+.card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-card); }
 .card-meta {
   display: flex;
   flex-wrap: wrap;
@@ -530,15 +518,15 @@ main { min-width: 0; padding-top: 20px; }
   font-size: 12px;
   line-height: 1.4;
 }
-.card-num { font-weight: 700; letter-spacing: .04em; color: var(--blue-strong); }
-.card-kicker { font-weight: 400; color: var(--paper-muted); }
+.card-num { font-weight: 700; letter-spacing: .04em; color: var(--blue-on-dark); }
+.card-kicker { font-weight: 400; color: var(--muted); }
 .card-title {
   margin: 0 0 10px;
   font-family: var(--sans);
   font-weight: 700;
   font-size: clamp(20px, 1.9vw, 22px);
   line-height: 1.25;
-  color: var(--paper-ink);
+  color: var(--text);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -546,7 +534,7 @@ main { min-width: 0; padding-top: 20px; }
   font-family: var(--sans);
   font-size: 15.5px;
   line-height: 1.55;
-  color: var(--paper-ink-2);
+  color: var(--text-2);
   overflow-wrap: break-word;
 }
 .card .src { margin-top: auto; padding-top: 12px; }
@@ -565,34 +553,34 @@ main { min-width: 0; padding-top: 20px; }
 
 .top-block {
   min-width: 0;
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 20px;
-  transition: box-shadow .18s ease;
+  transition: box-shadow .18s ease, border-color .18s ease;
 }
-.top-block:hover { border-color: var(--paper-line-2); box-shadow: var(--shadow-card); }
+.top-block:hover { border-color: var(--line-strong); box-shadow: var(--shadow-card); }
 .top-title {
   margin: 0 0 4px;
   font-family: var(--sans);
   font-weight: 700;
   font-size: 18px;
   line-height: 1.25;
-  color: var(--paper-ink);
+  color: var(--text);
 }
 .top-sub {
   margin: 0 0 12px;
   font-family: var(--sans);
   font-size: 13px;
   line-height: 1.45;
-  color: var(--paper-muted);
+  color: var(--muted);
   overflow-wrap: break-word;
 }
 .top-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--paper-line);
+  border-top: 1px solid var(--line);
 }
 .top-item {
   display: grid;
@@ -603,14 +591,14 @@ main { min-width: 0; padding-top: 20px; }
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
 }
-.top-item + .top-item { border-top: 1px solid var(--paper-line); }
+.top-item + .top-item { border-top: 1px solid var(--line); }
 .top-num {
   font-family: var(--mono);
   font-weight: 400;
   font-size: 12.5px;
   letter-spacing: .04em;
   line-height: 1.4;
-  color: var(--blue-strong);
+  color: var(--blue-on-dark);
 }
 .top-main { display: block; min-width: 0; }
 .top-name {
@@ -619,7 +607,7 @@ main { min-width: 0; padding-top: 20px; }
   font-weight: 600;
   font-size: 15.5px;
   line-height: 1.3;
-  color: var(--paper-ink);
+  color: var(--text);
   overflow-wrap: anywhere;
 }
 .top-meta { display: block; margin-top: 2px; }
@@ -630,7 +618,7 @@ main { min-width: 0; padding-top: 20px; }
   font-weight: 400;
   font-size: 12px;
   line-height: 1.4;
-  color: var(--paper-muted);
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 .top-value {
@@ -642,7 +630,7 @@ main { min-width: 0; padding-top: 20px; }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-align: right;
-  color: var(--paper-ink);
+  color: var(--text);
 }
 @media (min-width: 1000px) {
   .top-block:last-child:nth-child(odd) .top-list {
@@ -651,16 +639,11 @@ main { min-width: 0; padding-top: 20px; }
   }
 }
 
-/* Источник под сеткой топов — на тёмном фоне */
-#tops > .src { color: var(--muted); }
-#tops > .src a { color: var(--blue-on-dark); }
-#tops > .src a:hover { color: var(--blue-on-dark-2); }
-
-/* ---------- Коротко (#briefs): одна белая карточка ------------------------ */
+/* ---------- Коротко (#briefs): одна тёмная карточка ----------------------- */
 
 .briefs {
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 22px;
   column-count: 1;
@@ -669,14 +652,14 @@ main { min-width: 0; padding-top: 20px; }
   .briefs {
     column-count: 2;
     column-gap: 40px;
-    column-rule: 1px solid var(--paper-line);
+    column-rule: 1px solid var(--line);
   }
 }
 .brief {
   min-width: 0;
   break-inside: avoid;
   -webkit-column-break-inside: avoid;
-  border-top: 1px solid var(--paper-line);
+  border-top: 1px solid var(--line);
   padding: 14px 0 16px;
 }
 .brief:first-child { border-top: 0; padding-top: 0; }
@@ -684,7 +667,7 @@ main { min-width: 0; padding-top: 20px; }
   font-family: var(--sans);
   font-size: 15.5px;
   line-height: 1.55;
-  color: var(--paper-ink-2);
+  color: var(--text-2);
   overflow-wrap: break-word;
 }
 .brief-text p { display: inline; margin: 0; }
@@ -692,19 +675,19 @@ main { min-width: 0; padding-top: 20px; }
 .lead-in {
   font-family: var(--mono);
   font-weight: 700;
-  color: var(--paper-ink);
+  color: var(--text);
   margin-right: 0.35em;
 }
 .brief .src { margin-top: 8px; }
 
-/* ---------- Цифра дня (#figure): белая карточка --------------------------- */
+/* ---------- Цифра дня (#figure) ------------------------------------------- */
 
 .figure {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px 32px;
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 24px;
   padding: clamp(20px, 3vw, 32px);
 }
@@ -715,7 +698,7 @@ main { min-width: 0; padding-top: 20px; }
   font-size: clamp(48px, 9vw, 96px);
   line-height: 1.0;
   letter-spacing: -0.02em;
-  color: var(--blue-strong);
+  color: var(--blue-on-dark);
   font-variant-numeric: tabular-nums;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -725,7 +708,7 @@ main { min-width: 0; padding-top: 20px; }
   font-family: var(--sans);
   font-size: 16.5px;
   line-height: 1.6;
-  color: var(--paper-ink-2);
+  color: var(--text-2);
   overflow-wrap: break-word;
 }
 @media (min-width: 900px) {
@@ -899,28 +882,28 @@ main { min-width: 0; padding-top: 20px; }
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: 12px;
-  background: var(--paper);
-  border: 1px solid var(--paper-line);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 16px;
   text-decoration: none;
-  color: var(--paper-ink);
-  transition: box-shadow .18s ease;
+  color: var(--text);
+  transition: box-shadow .18s ease, border-color .18s ease;
 }
-.issue-link:hover { border-color: var(--paper-line-2); box-shadow: var(--shadow-card); color: var(--paper-ink); }
-.issue-link:hover .issue-headline { color: var(--blue-strong); }
+.issue-link:hover { border-color: var(--line-strong); box-shadow: var(--shadow-card); color: var(--text); }
+.issue-link:hover .issue-headline { color: var(--blue-on-dark); }
 .issue-num {
   display: inline-block;
   justify-self: start;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-line);
+  background: var(--blue-dark-soft);
+  border: 1px solid var(--blue-dark-line);
   font-family: var(--mono);
   font-weight: 700;
   font-size: clamp(13px, 1.8vw, 15px);
   line-height: 1.3;
-  color: var(--blue-strong);
+  color: var(--blue-on-dark);
   white-space: nowrap;
 }
 .issue-body { min-width: 0; }
@@ -933,14 +916,14 @@ main { min-width: 0; padding-top: 20px; }
   font-family: var(--mono);
   font-size: 12.5px;
   line-height: 1.4;
-  color: var(--paper-muted);
+  color: var(--muted);
 }
 .badge {
   display: inline-block;
   padding: 3px 9px;
   border-radius: 999px;
-  background: var(--blue-strong);
-  color: var(--paper);
+  background: var(--blue-on-dark);
+  color: var(--bg);
   font-family: var(--mono);
   font-weight: 700;
   font-size: 10.5px;
@@ -953,7 +936,7 @@ main { min-width: 0; padding-top: 20px; }
   font-weight: 700;
   font-size: 19px;
   line-height: 1.3;
-  color: var(--paper-ink);
+  color: var(--text);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -961,9 +944,9 @@ main { min-width: 0; padding-top: 20px; }
   display: none;
   font-family: var(--mono);
   font-size: 16px;
-  color: var(--paper-muted);
+  color: var(--dim);
 }
-.issue-link:hover .issue-arrow { color: var(--blue-strong); }
+.issue-link:hover .issue-arrow { color: var(--blue-on-dark); }
 @media (min-width: 480px) {
   .issue-link {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -978,17 +961,7 @@ main { min-width: 0; padding-top: 20px; }
   color: var(--muted);
 }
 
-/* ---------- Фокус на бумажных поверхностях -------------------------------- */
-
-.lead :focus-visible,
-.card :focus-visible,
-.top-block :focus-visible,
-.briefs :focus-visible,
-.figure :focus-visible,
-.issue-link:focus-visible { outline-color: var(--blue); }
-.why :focus-visible { outline-color: var(--blue-on-dark); }
-
-/* ---------- Печать: белый фон, чёрный текст, без теней ------------------- */
+/* ---------- Печать: белая ч/б версия (единственное светлое место) --------- */
 
 @media print {
   :root {
@@ -996,28 +969,21 @@ main { min-width: 0; padding-top: 20px; }
     --panel: #ffffff;
     --panel-2: #ffffff;
     --panel-3: #ffffff;
-    --line: #bbbbbb;
+    --line: #999999;
     --line-strong: #000000;
     --text: #000000;
     --text-2: #000000;
-    --muted: #000000;
-    --dim: #333333;
+    --muted: #333333;
+    --dim: #444444;
     --blue-on-dark: #000000;
     --blue-on-dark-2: #000000;
-    --blue-dark-soft: transparent;
-    --paper: #ffffff;
-    --paper-2: #ffffff;
-    --paper-3: #ffffff;
-    --paper-line: #bbbbbb;
-    --paper-line-2: #999999;
-    --paper-ink: #000000;
-    --paper-ink-2: #000000;
-    --paper-muted: #333333;
-    --blue: #000000;
-    --blue-strong: #000000;
-    --blue-hover: #000000;
-    --blue-soft: #ffffff;
-    --blue-line: #bbbbbb;
+    --blue-dark-soft: #ffffff;
+    --blue-dark-line: #999999;
+    --g-blue: #000000;
+    --g-red: #000000;
+    --g-yellow: #000000;
+    --g-green: #000000;
+    --shadow-card: none;
   }
   *, *::before, *::after { box-shadow: none !important; }
   body { background: #ffffff; color: #000000; font-size: 11pt; line-height: 1.45; }
@@ -1030,4 +996,5 @@ main { min-width: 0; padding-top: 20px; }
   .why { background: #ffffff; border: 1px solid #000000; }
   .badge { background: #ffffff; color: #000000; border: 1px solid #000000; }
   .brand-mark { background: #ffffff; color: #000000; border: 1px solid #000000; }
+  .kicker, .issue-num { background: #ffffff; color: #000000; border: 1px solid #000000; }
 }
