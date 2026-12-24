@@ -149,7 +149,7 @@ a:hover { color: var(--blue-on-dark-2); }
   color: var(--text);
   font-family: var(--mono);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1;
 }
 .brand-name {
@@ -188,7 +188,7 @@ a:hover { color: var(--blue-on-dark-2); }
 
 @media (min-width: 480px) {
   .brand { gap: 10px; }
-  .brand-mark { width: 26px; height: 26px; font-size: 15px; }
+  .brand-mark { width: 26px; height: 26px; font-size: 13px; }
   .topbar-nav { margin-right: -12px; }
   .topbar-nav a { padding: 0 12px; }
 }
